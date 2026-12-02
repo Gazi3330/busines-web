@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIREI BOX | キレイボックス — Authentic Japanese Beauty in Bangladesh</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        washi: '#FAF8F5',
+                        sumi: '#1C1C1E',
+                        matcha: {
+                            DEFAULT: '#5F7161',
+                            dark: '#4A594C',
+                            light: '#EBF0EB'
+                        },
+                        stoneborder: '#E6E1D8',
+                        sand: '#F2EFE9',
+                        yuzu: '#D9A05B'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1C1E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF8F5; }
+        ::-webkit-scrollbar-thumb { background: #D5CFC4; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5F7161; }
+
+        /* Smooth drawer & modal transitions */
+        .drawer-enter { transform: translateX(100%); }
+        .drawer-open { transform: translateX(0); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-matcha/20 selection:text-sumi">
+
+    <!-- 1. TOP LIVE BATCH BAR -->
+    <div class="bg-sumi text-washi text-xs sm:text-sm py-2.5 px-4 text-center relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-medium text-matcha-light">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Tokyo Air-Cargo Batch #14 closes in
+            </span>
+            <span id="batch-countdown" class="font-mono font-semibold tracking-wider text-white bg-white/10 px-2 py-0.5 rounded-md">
+                05d 14h 32m 18s
+            </span>
+            <span class="hidden md:inline text-white/40">·</span>
+            <span class="text-white/85">Arrives 24–28 Dec in Dhaka</span>
+            <span class="hidden sm:inline text-white/40">·</span>
+            <span class="text-yuzu font-medium">Free delivery over ৳3,000</span>
+        </div>
+    </div>
+
+    <!-- 2. STICKY MINIMAL NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-washi/90 backdrop-blur-md border-b border-stoneborder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex flex-col leading-none group shrink-0">
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-sumi group-hover:text-matcha transition-colors">
+                        KIREI BOX
+                    </span>
+                    <span class="text-[10px] tracking-[0.25em] text-matcha font-medium mt-0.5">
+                        キレイボックス · TOKYO → DHAKA
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-sumi/80">
+                    <a href="#catalog" class="hover:text-matcha transition-colors">Shop</a>
+                    <a href="#categories" class="hover:text-matcha transition-colors">Categories</a>
+                    <a href="#concierge" class="hover:text-matcha transition-colors">Concierge</a>
+                    <a href="#authenticity" class="hover:text-matcha transition-colors">Authenticity</a>
+                    <button onclick="openTrackModal()" class="hover:text-matcha transition-colors">Track Order</button>
+                </nav>
+
+                <!-- Search, Wishlist, Cart & Mobile Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Live Search Bar (Desktop) -->
+                    <div class="hidden md:flex items-center relative">
+                        <i data-lucide="search" class="w-4 h-4 text-sumi/40 absolute left-3 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="desktop-search" 
+                            placeholder="Search Biore, Fino, SPF..." 
+                            oninput="handleSearch(this.value)"
+                            class="pl-9 pr-4 py-2 text-xs bg-white border border-stoneborder rounded-full w-48 lg:w-56 focus:outline-none focus:border-matcha transition-all placeholder:text-sumi/40"
+                        >
+                    </div>
+
+                    <!-- Wishlist Button -->
+                    <button onclick="openWishlistModal()" aria-label="Wishlist" class="relative p-2.5 rounded-full hover:bg-sand transition-colors text-sumi">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="wishlist-count" class="absolute -top-0.5 -right-0.5 bg-matcha text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button onclick="openCartDrawer()" aria-label="Shopping Cart" class="relative p-2.5 rounded-full bg-sumi text-washi hover:bg-matcha transition-colors flex items-center gap-2 sm:px-4">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline text-xs font-medium">Bag</span>
+                        <span id="cart-count" class="bg-washi text-sumi text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-full hover:bg-sand transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search & Menu Dropdown -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-stoneborder space-y-3">
+                <div class="relative">
+                    <i data-lucide="search" class="w-4 h-4 text-sumi/40 absolute left-3 top-2.5"></i>
+                    <input 
+                        type="text" 
+                        id="mobile-search" 
+                        placeholder="Search Japanese skincare, haircare..." 
+                        oninput="handleSearch(this.value)"
+                        class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-stoneborder rounded-full focus:outline-none focus:border-matcha"
+                    >
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-sm font-medium pt-1">
+                    <a href="#catalog" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white border border-stoneborder text-center">Shop All</a>
+                    <a href="#categories" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white border border-stoneborder text-center">Categories</a>
+                    <a href="#concierge" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white border border-stoneborder text-center">Japan Concierge</a>
+                    <a href="#authenticity" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-white border border-stoneborder text-center">Verify Batch</a>
+                    <button onclick="toggleMobileMenu(); openTrackModal()" class="col-span-2 p-2.5 rounded-xl bg-matcha-light text-matcha-dark text-center">Track My Order</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION (Editorial Split Layout) -->
+    <section class="relative overflow-hidden border-b border-stoneborder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-matcha-light text-matcha-dark text-xs font-semibold tracking-wide">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>TOKYO PHARMACY DIRECT · NO GREY MARKET</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-sumi leading-[1.08] tracking-tight">
+                        Direct from Tokyo Pharmacies. <span class="italic font-normal text-matcha">Curated for Bangladesh.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-sumi/70 leading-relaxed max-w-xl">
+                        Humidity-proof Japanese UV gels, clinical hyaluronic lotions, and viral salon hair masks—sourced directly from authorized Tokyo retailers, complete with printed <strong>English usage cards</strong> and nationwide <strong>Cash on Delivery</strong>.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#catalog" class="px-7 py-3.5 rounded-full bg-sumi text-washi text-sm font-semibold hover:bg-matcha transition-all shadow-sm inline-flex items-center gap-2">
+                            <span>Shop Collection</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#concierge" class="px-7 py-3.5 rounded-full bg-white text-sumi border border-stoneborder text-sm font-semibold hover:border-matcha hover:text-matcha transition-all inline-flex items-center gap-2">
+                            <i data-lucide="package-plus" class="w-4 h-4 text-matcha"></i>
+                            <span>Request Any Japan Item</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Minimalist Apothecary Visual Composition -->
+                <div class="lg:col-span-6">
+                    <div class="relative bg-sand rounded-3xl border border-stoneborder p-6 sm:p-8 overflow-hidden">
+                        <!-- Subtle Japanese watermark -->
+                        <div class="absolute -right-6 -top-6 font-serif text-[120px] leading-none text-sumi/[0.03] select-none pointer-events-none">
+                            美
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 relative z-10">
+                            <!-- Featured Hero Card 1 -->
+                            <div onclick="openQuickView(1)" class="cursor-pointer bg-white rounded-2xl p-5 border border-stoneborder hover:border-matcha transition-all group shadow-sm">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-matcha-light text-matcha-dark">Ready Stock</span>
+                                    <span class="text-xs font-semibold text-sumi">৳1,450</span>
+                                </div>
+                                <div class="h-32 flex items-center justify-center my-2 group-hover:scale-105 transition-transform">
+                                    <!-- Minimalist Biore UV Tube SVG -->
+                                    <svg viewBox="0 0 120 140" class="h-full w-auto drop-shadow-sm">
+                                        <rect x="44" y="10" width="32" height="16" rx="3" fill="#1E40AF"/>
+                                        <path d="M36 26 H84 L78 122 C77 128 72 132 60 132 C48 132 43 128 42 122 Z" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/>
+                                        <rect x="42" y="48" width="36" height="36" rx="4" fill="#2563EB" opacity="0.12"/>
+                                        <text x="60" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A" font-family="sans-serif">Bioré UV</text>
+                                        <text x="60" y="76" text-anchor="middle" font-size="6.5" fill="#2563EB" font-family="sans-serif">SPF50+ PA++++</text>
+                                        <text x="60" y="106" text-anchor="middle" font-size="6" fill="#64748B" font-family="sans-serif">アクアリッチ</text>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-sumi/50">Bioré Japan</p>
+                                <p class="text-sm font-semibold text-sumi truncate">UV Aqua Rich Watery Essence</p>
+                            </div>
+
+                            <!-- Featured Hero Card 2 -->
+                            <div onclick="openQuickView(3)" class="cursor-pointer bg-white rounded-2xl p-5 border border-stoneborder hover:border-matcha transition-all group shadow-sm mt-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-matcha-light text-matcha-dark">Bestseller</span>
+                                    <span class="text-xs font-semibold text-sumi">৳1,650</span>
+                                </div>
+                                <div class="h-32 flex items-center justify-center my-2 group-hover:scale-105 transition-transform">
+                                    <!-- Minimalist Fino Hair Mask Jar SVG -->
+                                    <svg viewBox="0 0 120 140" class="h-full w-auto drop-shadow-sm">
+                                        <rect x="24" y="34" width="72" height="18" rx="5" fill="#991B1B"/>
+                                        <rect x="28" y="52" width="64" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                                        <rect x="36" y="66" width="48" height="36" rx="4" fill="#FEF2F2"/>
+                                        <text x="60" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B" font-family="serif">fino</text>
+                                        <text x="60" y="95" text-anchor="middle" font-size="6" fill="#475569" font-family="sans-serif">PREMIUM TOUCH</text>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-sumi/50">Shiseido Japan</p>
+                                <p class="text-sm font-semibold text-sumi truncate">Fino Premium Touch Mask</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Flight Status Pill inside Hero Visual -->
+                        <div class="mt-5 bg-washi/95 backdrop-blur rounded-2xl p-3.5 border border-stoneborder flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-matcha text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="plane-takeoff" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-sumi">NRT (Tokyo) → DAC (Dhaka)</p>
+                                    <p class="text-sumi/60 text-[11px]">Batch #14 Consolidated Air Cargo</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium text-[11px]">Open</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Item Trust Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-stoneborder">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-stoneborder/60">
+                    <div class="w-10 h-10 rounded-xl bg-matcha-light text-matcha-dark flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-sumi">100% Tokyo Sourced</p>
+                        <p class="text-[11px] text-sumi/60">Batch-code verified receipts</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-stoneborder/60">
+                    <div class="w-10 h-10 rounded-xl bg-matcha-light text-matcha-dark flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-sumi">English Usage Cards</p>
+                        <p class="text-[11px] text-sumi/60">Translated for every order</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-stoneborder/60">
+                    <div class="w-10 h-10 rounded-xl bg-matcha-light text-matcha-dark flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-sumi">Nationwide COD</p>
+                        <p class="text-[11px] text-sumi/60">Dhaka, Ctg, Sylhet & all BD</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/60 border border-stoneborder/60">
+                    <div class="w-10 h-10 rounded-xl bg-matcha-light text-matcha-dark flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-semibold text-sumi">Bi-Weekly Air Cargo</p>
+                        <p class="text-[11px] text-sumi/60">Fresh stock, zero warehouse heat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. BENTO-GRID DEPARTMENT SHOWCASE -->
+    <section id="categories" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-matcha mb-1.5">Departments · カテゴリー</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sumi">Curated Apothecary Aisles</h2>
+            </div>
+            <p class="text-sm text-sumi/60 max-w-md">Select a department to filter our Dhaka ready-stock and Tokyo Batch #14 catalog.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
+            <!-- Bento 1: UV & Sun Care (Large) -->
+            <button onclick="selectCategoryFromBento('UV & Sun Care')" class="md:col-span-3 text-left group relative overflow-hidden rounded-3xl bg-white border border-stoneborder p-6 sm:p-7 hover:border-matcha transition-all shadow-sm flex flex-col justify-between min-h-[190px]">
+                <div class="flex justify-between items-start">
+                    <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-semibold">Most Popular in BD</span>
+                    <div class="w-10 h-10 rounded-full bg-sand flex items-center justify-center group-hover:bg-matcha group-hover:text-white transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="font-serif text-2xl font-semibold text-sumi">UV & Sun Care</h3>
+                    <p class="text-xs sm:text-sm text-sumi/60 mt-1">Zero white-cast Japanese UV gels & milks built for Dhaka humidity.</p>
+                </div>
+            </button>
+
+            <!-- Bento 2: Skin Care (Large) -->
+            <button onclick="selectCategoryFromBento('Skin Care')" class="md:col-span-3 text-left group relative overflow-hidden rounded-3xl bg-sand border border-stoneborder p-6 sm:p-7 hover:border-matcha transition-all shadow-sm flex flex-col justify-between min-h-[190px]">
+                <div class="flex justify-between items-start">
+                    <span class="px-3 py-1 rounded-full bg-white text-matcha-dark text-[11px] font-semibold">Clinical Hydration</span>
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover:bg-matcha group-hover:text-white transition-colors">
+                        <i data-lucide="droplets" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="font-serif text-2xl font-semibold text-sumi">Skin Care</h3>
+                    <p class="text-xs sm:text-sm text-sumi/60 mt-1">Hada Labo hyaluronic lotions, Melano CC, Curél ceramides & cleansing oils.</p>
+                </div>
+            </button>
+
+            <!-- Bento 3: Hair Care -->
+            <button onclick="selectCategoryFromBento('Hair Care')" class="md:col-span-2 text-left group rounded-3xl bg-white border border-stoneborder p-6 hover:border-matcha transition-all shadow-sm flex flex-col justify-between min-h-[165px]">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-medium text-matcha">Fino · Tsubaki · &honey</span>
+                    <i data-lucide="sparkles" class="w-4 h-4 text-sumi/40 group-hover:text-matcha"></i>
+                </div>
+                <div class="mt-5">
+                    <h3 class="font-serif text-xl font-semibold text-sumi">Hair Care</h3>
+                    <p class="text-xs text-sumi/60 mt-1">Viral salon repair masks & frizz-control shampoos.</p>
+                </div>
+            </button>
+
+            <!-- Bento 4: Body & Bath -->
+            <button onclick="selectCategoryFromBento('Body & Bath')" class="md:col-span-2 text-left group rounded-3xl bg-white border border-stoneborder p-6 hover:border-matcha transition-all shadow-sm flex flex-col justify-between min-h-[165px]">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-medium text-matcha">Onsen & Daily Care</span>
+                    <i data-lucide="bath" class="w-4 h-4 text-sumi/40 group-hover:text-matcha"></i>
+                </div>
+                <div class="mt-5">
+                    <h3 class="font-serif text-xl font-semibold text-sumi">Body & Bath</h3>
+                    <p class="text-xs text-sumi/60 mt-1">Gentle foaming cleansers & silky Japanese body care.</p>
+                </div>
+            </button>
+
+            <!-- Bento 5: Baby & Personal Care -->
+            <button onclick="selectCategoryFromBento('Baby & Personal Care')" class="md:col-span-2 text-left group rounded-3xl bg-white border border-stoneborder p-6 hover:border-matcha transition-all shadow-sm flex flex-col justify-between min-h-[165px]">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-medium text-matcha">Pigeon Japan</span>
+                    <i data-lucide="baby" class="w-4 h-4 text-sumi/40 group-hover:text-matcha"></i>
+                </div>
+                <div class="mt-5">
+                    <h3 class="font-serif text-xl font-semibold text-sumi">Baby & Personal Care</h3>
+                    <p class="text-xs text-sumi/60 mt-1">Pediatrician-trusted, fragrance-free Japanese essentials.</p>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE PRODUCT CATALOG -->
+    <section id="catalog" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-matcha mb-1.5">The Collection · 商品一覧</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sumi">Tokyo Pharmacy Bestsellers</h2>
+            </div>
+            <div class="text-xs text-sumi/60" id="catalog-result-count">Showing 12 authentic products</div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="bg-white rounded-3xl border border-stoneborder p-4 sm:p-5 mb-8 space-y-4">
+            <!-- Row 1: Category & Availability -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Category Tabs -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="category-filters">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Availability Pills -->
+                <div class="flex items-center gap-1.5 bg-sand p-1 rounded-full self-start shrink-0" id="availability-filters">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Row 2: Skin/Concern Tags -->
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-stoneborder/70">
+                <span class="text-xs font-medium text-sumi/50 mr-1">Filter by concern:</span>
+                <div class="flex flex-wrap gap-1.5" id="concern-filters">
+                    <!-- Populated by JS -->
+                </div>
+                <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden ml-auto text-xs font-semibold text-matcha hover:underline">
+                    Reset filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-catalog" class="hidden text-center py-16 bg-white rounded-3xl border border-stoneborder">
+            <div class="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center mb-3 text-sumi/40">
+                <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-sumi">No matching products found</h3>
+            <p class="text-sm text-sumi/60 mt-1 mb-4">Try clearing your filters or request this item via our Tokyo Concierge.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-full bg-sumi text-washi text-xs font-semibold hover:bg-matcha transition-colors">Show All Products</button>
+                <a href="#concierge" class="px-5 py-2.5 rounded-full border border-stoneborder text-xs font-semibold hover:border-matcha">Request via Concierge</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE BATCH CODE & AUTHENTICITY VERIFIER -->
+    <section id="authenticity" class="py-16 bg-sand border-y border-stoneborder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-6 space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-matcha">Radical Transparency · 正規品証明</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sumi">Verify Your Tokyo Batch Code</h2>
+                    <p class="text-sm sm:text-base text-sumi/70 leading-relaxed">
+                        Counterfeit skincare is Bangladesh's biggest beauty problem. Every KIREI BOX parcel includes a verifiable Japanese batch code linked directly to our Tokyo pharmacy procurement receipt and air-cargo manifest.
+                    </p>
+
+                    <div class="pt-2 space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input 
+                                type="text" 
+                                id="batch-input" 
+                                placeholder="Enter batch code (e.g., JP26A84)" 
+                                class="flex-1 px-4 py-3 rounded-2xl bg-white border border-stoneborder text-sm font-mono uppercase focus:outline-none focus:border-matcha"
+                            >
+                            <button onclick="verifyBatchCode()" class="px-6 py-3 rounded-2xl bg-sumi text-washi text-sm font-semibold hover:bg-matcha transition-colors shrink-0">
+                                Verify Code
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs text-sumi/60">
+                            <span>Want to test it?</span>
+                            <button onclick="trySampleBatch()" class="font-semibold text-matcha underline underline-offset-2 hover:text-matcha-dark">
+                                Try Sample Code (JP26A84)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Result Card -->
+                <div class="lg:col-span-6">
+                    <div id="batch-result-card" class="bg-white rounded-3xl border border-stoneborder p-6 sm:p-8 shadow-sm transition-all">
+                        <!-- Default Waiting State -->
+                        <div id="batch-default" class="text-center py-6 space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-matcha-light text-matcha-dark mx-auto flex items-center justify-center">
+                                <i data-lucide="qr-code" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-semibold text-sumi">Instant Authenticity Lookup</h3>
+                            <p class="text-xs text-sumi/60 max-w-sm mx-auto">
+                                Enter the code printed on your KIREI BOX authenticity seal or click "Try Sample Code" to inspect a real Tokyo sourcing record.
+                            </p>
+                        </div>
+
+                        <!-- Verified Result State -->
+                        <div id="batch-verified" class="hidden space-y-5">
+                            <div class="flex items-center justify-between pb-4 border-b border-stoneborder">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
+                                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Verified Authentic</p>
+                                        <p class="font-mono text-sm font-semibold text-sumi" id="res-code">JP26A84</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-sand text-xs font-semibold text-sumi">Batch #14</span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div class="p-3 rounded-xl bg-washi border border-stoneborder/70">
+                                    <p class="text-sumi/50 mb-0.5">Tokyo Retailer</p>
+                                    <p class="font-semibold text-sumi" id="res-retailer">Matsumoto Kiyoshi, Shibuya</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-washi border border-stoneborder/70">
+                                    <p class="text-sumi/50 mb-0.5">Product Line</p>
+                                    <p class="font-semibold text-sumi" id="res-product">Bioré UV Aqua Rich (70g)</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-washi border border-stoneborder/70">
+                                    <p class="text-sumi/50 mb-0.5">Manufacture Date</p>
+                                    <p class="font-semibold text-sumi" id="res-mfg">October 2026</p>
+                                </div>
+                                <div class="p-3 rounded-xl bg-washi border border-stoneborder/70">
+                                    <p class="text-sumi/50 mb-0.5">Shelf Life (Unopened)</p>
+                                    <p class="font-semibold text-sumi" id="res-shelf">36 Months (Exp. Oct 2029)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PRE-ORDER CONCIERGE -->
+    <section id="concierge" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-sumi text-washi rounded-[2rem] p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-5 pointer-events-none font-serif text-[180px] leading-none pr-6">
+                東京
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-yuzu text-xs font-semibold tracking-wide">
+                        TOKYO PERSONAL SHOPPER
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">
+                        If it's in Tokyo, we'll bring it to Dhaka.
+                    </h2>
+                    <p class="text-sm text-white/75 leading-relaxed">
+                        Looking for a specific Japanese serum, limited-edition lip balm, or supplement from <strong>Matsumoto Kiyoshi, Don Quijote, @cosme, or Amazon Japan</strong>? Paste the name or link below and get a transparent BDT landed quote on WhatsApp within 24 hours.
+                    </p>
+                    <ul class="space-y-2 text-xs text-white/80 pt-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-yuzu"></i> Transparent ¥-to-৳ pricing with zero hidden fees</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-yuzu"></i> Only 20% bKash/Nagad booking advance to confirm</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-yuzu"></i> Arrives in our next bi-weekly Dhaka air-cargo batch</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="concierge-form" onsubmit="submitConcierge(event)" class="bg-washi text-sumi rounded-3xl p-6 sm:p-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-sumi/70 mb-1.5">Product Name *</label>
+                                <input type="text" id="concierge-name" required placeholder="e.g., Shiseido Elixir Day Care" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stoneborder text-sm focus:outline-none focus:border-matcha">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-sumi/70 mb-1.5">Category</label>
+                                <select id="concierge-category" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stoneborder text-sm focus:outline-none focus:border-matcha">
+                                    <option>Skincare / UV Care</option>
+                                    <option>Hair Care</option>
+                                    <option>Makeup / Cosmetics</option>
+                                    <option>Baby & Personal Care</option>
+                                    <option>Other Japanese Item</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sumi/70 mb-1.5">Amazon Japan / @cosme / Store Link (Optional)</label>
+                            <input type="url" id="concierge-link" placeholder="https://www.amazon.co.jp/..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-stoneborder text-sm focus:outline-none focus:border-matcha">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sumi/70 mb-1.5">Your WhatsApp Number (Bangladesh) *</label>
+                            <input type="tel" id="concierge-whatsapp" required placeholder="017XX-XXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stoneborder text-sm focus:outline-none focus:border-matcha">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-matcha text-white text-sm font-semibold hover:bg-matcha-dark transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Get BDT Quote on WhatsApp (Within 24h)</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. BRAND DIRECTORY & BANGLADESH CUSTOMER REVIEWS -->
+    <section class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Brand Directory -->
+        <div class="text-center">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sumi/40 mb-5">Authorized Japanese Brands We Carry</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 font-serif text-xl sm:text-2xl text-sumi/70">
+                <span class="hover:text-matcha transition-colors">Bioré UV</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">Hada Labo</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">SHISEIDO</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">Rohto Melano CC</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">ANESSA</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">Curél</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">&honey</span>
+                <span class="text-stoneborder">·</span>
+                <span class="hover:text-matcha transition-colors">Pigeon Japan</span>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div>
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-matcha mb-1.5">Community · お客様の声</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-sumi">Trusted Across Bangladesh</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl border border-stoneborder p-6 space-y-4">
+                    <div class="flex text-yuzu gap-0.5">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-sumi/80 leading-relaxed">
+                        "Finally a store in Dhaka where I don't have to worry about fake Biore sunscreen. The printed English instruction card inside the box was such a thoughtful touch!"
+                    </p>
+                    <div class="pt-2 border-t border-stoneborder/60 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-sumi">Nusrat Jahan</span>
+                        <span class="text-sumi/50">Banani, Dhaka</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-stoneborder p-6 space-y-4">
+                    <div class="flex text-yuzu gap-0.5">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-sumi/80 leading-relaxed">
+                        "Pre-ordered the &honey Deep Moist Shampoo and Melano CC in Batch #13. Paid 20% via bKash and the rest on COD in Chattogram. Arrived right on schedule, completely sealed."
+                    </p>
+                    <div class="pt-2 border-t border-stoneborder/60 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-sumi">Farhana Rahman</span>
+                        <span class="text-sumi/50">Nasirabad, Chattogram</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-stoneborder p-6 space-y-4">
+                    <div class="flex text-yuzu gap-0.5">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-sm text-sumi/80 leading-relaxed">
+                        "Ordered Pigeon Japan Baby Wash for my newborn. Being able to check the exact Tokyo batch code gave me complete peace of mind. Fast delivery to Sylhet!"
+                    </p>
+                    <div class="pt-2 border-t border-stoneborder/60 flex items-center justify-between text-xs">
+                        <span class="font-semibold text-sumi">Dr. Tasnim Chowdhury</span>
+                        <span class="text-sumi/50">Zindabazar, Sylhet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CLEAN FOOTER -->
+    <footer class="bg-white border-t border-stoneborder mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="md:col-span-2 space-y-3">
+                    <div class="font-serif text-2xl font-semibold text-sumi">KIREI BOX <span class="text-xs font-sans text-matcha tracking-widest ml-1">キレイボックス</span></div>
+                    <p class="text-sm text-sumi/65 max-w-md leading-relaxed">
+                        Bangladesh's dedicated Japanese beauty & personal care apothecary. Sourced directly from Tokyo pharmacies, air-freighted bi-weekly to Dhaka with 100% authenticity guarantee.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-2 text-xs font-medium text-sumi/70">
+                        <span class="px-3 py-1 rounded-full bg-sand">bKash Merchant</span>
+                        <span class="px-3 py-1 rounded-full bg-sand">Nagad</span>
+                        <span class="px-3 py-1 rounded-full bg-sand">SSLCommerz</span>
+                        <span class="px-3 py-1 rounded-full bg-sand">Nationwide COD</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <h4 class="font-semibold text-sumi">Dhaka Support & Dispatch</h4>
+                    <p class="text-sumi/65 text-xs leading-relaxed">
+                        House 14, Road 11, Banani<br>Dhaka 1213, Bangladesh<br>Sat–Thu: 10:00 AM – 8:00 PM
+                    </p>
+                    <a href="#concierge" class="inline-flex items-center gap-1.5 text-xs font-semibold text-matcha hover:underline">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        WhatsApp Concierge: +880 1700-000000
+                    </a>
+                </div>
+
+                <div class="space-y-2.5 text-xs text-sumi/70">
+                    <h4 class="font-semibold text-sumi text-sm mb-3">Policies & Help</h4>
+                    <p class="hover:text-matcha cursor-pointer" onclick="showToast('Inside Dhaka: ৳80 (24–48h) · Outside Dhaka: ৳140 (2–4 days) · Free over ৳3,000')">Delivery & Shipping Policy</p>
+                    <p class="hover:text-matcha cursor-pointer" onclick="showToast('7-day unopened return & instant replacement for transit damage.')">Authenticity & Return Policy</p>
+                    <p class="hover:text-matcha cursor-pointer" onclick="openTrackModal()">Track Your Order</p>
+                    <a href="#authenticity" class="block hover:text-matcha">Batch Code Verification</a>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-stoneborder flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-sumi/50">
+                <p>© 2026 KIREI BOX Bangladesh. All rights reserved.</p>
+                <p>Tokyo Procurement · Dhaka Fulfillment</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODALS & DRAWERS                           -->
+    <!-- ========================================== -->
+
+    <!-- PRODUCT QUICK-VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi/50 backdrop-blur-sm">
+        <div class="bg-washi rounded-3xl border border-stoneborder max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white border border-stoneborder flex items-center justify-center hover:bg-sand transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-12">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OUT CART & BANGLADESH CHECKOUT DRAWER -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-sumi/40 backdrop-blur-xs transition-opacity" onclick="closeCartDrawer()"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-washi border-l border-stoneborder shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-stoneborder flex items-center justify-between bg-white">
+            <div>
+                <h3 class="font-serif text-2xl font-semibold text-sumi">Your Shopping Bag</h3>
+                <p class="text-xs text-sumi/50" id="cart-header-sub">0 items selected</p>
+            </div>
+            <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-sand transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="px-5 py-3 bg-sand/70 border-b border-stoneborder">
+            <div class="flex justify-between text-xs mb-1.5">
+                <span id="free-shipping-text" class="font-medium text-sumi">Add ৳3,000 more for Free Delivery</span>
+                <span id="free-shipping-pct" class="font-semibold text-matcha">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-stoneborder rounded-full overflow-hidden">
+                <div id="free-shipping-bar" class="h-full bg-matcha transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items & Checkout Body -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-5" id="cart-body">
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <!-- Bangladesh Checkout Options (Shown when cart has items) -->
+            <div id="checkout-section" class="hidden space-y-4 pt-4 border-t border-stoneborder">
+                <!-- Delivery Zone Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-sumi uppercase tracking-wider mb-2">Delivery Zone (Bangladesh)</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setDeliveryZone('dhaka')" id="zone-dhaka" class="p-2.5 rounded-xl border text-left transition-all">
+                            <p class="text-xs font-semibold text-sumi">Inside Dhaka</p>
+                            <p class="text-[11px] text-sumi/60">৳80 · 24–48 hrs</p>
+                        </button>
+                        <button type="button" onclick="setDeliveryZone('outside')" id="zone-outside" class="p-2.5 rounded-xl border text-left transition-all">
+                            <p class="text-xs font-semibold text-sumi">Outside Dhaka</p>
+                            <p class="text-[11px] text-sumi/60">৳140 · 2–4 days</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Smart Bangladesh Payment Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-sumi uppercase tracking-wider mb-2">Payment Method</label>
+                    <div class="grid grid-cols-2 gap-2" id="payment-methods">
+                        <button type="button" onclick="setPaymentMethod('cod')" data-pay="cod" class="pay-btn p-2.5 rounded-xl border text-xs font-semibold text-left">Cash on Delivery</button>
+                        <button type="button" onclick="setPaymentMethod('bkash')" data-pay="bkash" class="pay-btn p-2.5 rounded-xl border text-xs font-semibold text-left">bKash Merchant</button>
+                        <button type="button" onclick="setPaymentMethod('nagad')" data-pay="nagad" class="pay-btn p-2.5 rounded-xl border text-xs font-semibold text-left">Nagad</button>
+                        <button type="button" onclick="setPaymentMethod('ssl')" data-pay="ssl" class="pay-btn p-2.5 rounded-xl border text-xs font-semibold text-left">SSLCommerz (Card)</button>
+                    </div>
+                </div>
+
+                <!-- Pre-Order 20% Advance Notice -->
+                <div id="preorder-advance-box" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs space-y-1">
+                    <div class="flex items-center gap-1.5 font-semibold text-amber-900">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        <span>Pre-Order Booking Advance (20%)</span>
+                    </div>
+                    <p class="text-amber-800/90 leading-relaxed">
+                        Your bag includes Tokyo Batch #14 pre-order items. Pay <strong id="advance-amount">৳0</strong> via bKash/Nagad to lock your slot, and <strong id="remaining-cod-amount">৳0</strong> on Cash on Delivery.
+                    </p>
+                </div>
+
+                <!-- Customer Quick Info -->
+                <div class="space-y-2.5">
+                    <input type="text" id="checkout-name" placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stoneborder text-xs focus:outline-none focus:border-matcha">
+                    <input type="tel" id="checkout-phone" placeholder="Mobile / WhatsApp Number (01XXXXXXXXX) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stoneborder text-xs focus:outline-none focus:border-matcha">
+                    <input type="text" id="checkout-address" placeholder="Full Delivery Address (House, Road, Area) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stoneborder text-xs focus:outline-none focus:border-matcha">
+                </div>
+            </div>
+
+            <!-- Order Confirmation View -->
+            <div id="order-success-view" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 mx-auto flex items-center justify-center">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-matcha">Order Confirmed</p>
+                    <h4 class="font-serif text-3xl font-semibold text-sumi mt-1" id="confirmed-order-id">KB-2026-8421</h4>
+                </div>
+                <p class="text-xs text-sumi/70 leading-relaxed max-w-xs mx-auto" id="confirmed-order-msg">
+                    Thank you! We've sent your order details and English usage guide link to your WhatsApp.
+                </p>
+                <div class="pt-2 flex flex-col gap-2">
+                    <button onclick="trackGeneratedOrder()" class="w-full py-3 rounded-xl bg-sumi text-washi text-xs font-semibold hover:bg-matcha transition-colors">Track This Order</button>
+                    <button onclick="closeCartDrawer()" class="w-full py-2.5 rounded-xl border border-stoneborder text-xs font-semibold hover:bg-sand">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Footer Totals -->
+        <div id="cart-footer" class="hidden p-5 bg-white border-t border-stoneborder space-y-3">
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-sumi/70">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">৳0</span>
+                </div>
+                <div class="flex justify-between text-sumi/70">
+                    <span>Delivery Charge</span>
+                    <span id="cart-shipping">৳80</span>
+                </div>
+                <div class="flex justify-between text-base font-semibold text-sumi pt-2 border-t border-stoneborder">
+                    <span>Total Payable</span>
+                    <span id="cart-total">৳0</span>
+                </div>
+            </div>
+            <button onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-sumi text-washi text-sm font-semibold hover:bg-matcha transition-colors">
+                Place Order
+            </button>
+        </div>
+    </aside>
+
+    <!-- WISHLIST MODAL -->
+    <div id="wishlist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi/50 backdrop-blur-sm">
+        <div class="bg-washi rounded-3xl border border-stoneborder max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="p-5 bg-white border-b border-stoneborder flex items-center justify-between">
+                <h3 class="font-serif text-2xl font-semibold text-sumi">Saved Wishlist</h3>
+                <button onclick="closeWishlistModal()" class="p-2 rounded-full hover:bg-sand"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="wishlist-items" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- TRACK ORDER MODAL -->
+    <div id="track-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sumi/50 backdrop-blur-sm">
+        <div class="bg-washi rounded-3xl border border-stoneborder max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+            <button onclick="closeTrackModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-sand"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-matcha">Live Parcel Tracker</p>
+                <h3 class="font-serif text-2xl font-semibold text-sumi">Track Your Order</h3>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" id="track-input" placeholder="e.g., KB-2026-1042" class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-stoneborder text-sm font-mono uppercase focus:outline-none focus:border-matcha">
+                <button onclick="lookupOrder()" class="px-5 py-2.5 rounded-xl bg-sumi text-washi text-xs font-semibold hover:bg-matcha">Track</button>
+            </div>
+            <div id="track-result" class="hidden p-4 rounded-2xl bg-white border border-stoneborder space-y-3 text-xs">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        // 1. PRODUCT CATALOG DATA (12 Authentic Japanese Hero Products)
+        const PRODUCTS = [
+            {
+                id: 1,
+                brand: "Bioré Japan",
+                name: "Biore UV Aqua Rich Watery Essence SPF50+ PA++++",
+                jpName: "ビオレUV アクアリッチ ウォータリーエッセンス",
+                size: "70g",
+                price: 1450,
+                category: "UV & Sun Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["SPF50+ PA++++", "Humidity-Proof"],
+                ingredients: "Hyaluronic Acid, Royal Jelly Extract, Glycerin, Micro-Defense UV Filters",
+                howToUse: "Apply two finger-lengths evenly onto face and neck 15 minutes before sun exposure. Reapply every 2–3 hours during outdoor Dhaka sun. Washes off easily with regular cleanser.",
+                humidityNote: "Ultra-lightweight watery gel that absorbs in seconds with zero white cast or sticky residue in 85%+ Bangladesh humidity.",
+                pkgType: "tube",
+                accent: "#2563EB",
+                bgTint: "#EFF6FF"
+            },
+            {
+                id: 2,
+                brand: "Hada Labo",
+                name: "Hada Labo Gokujyun Premium Hyaluronic Lotion",
+                jpName: "肌ラボ 極潤プレミアム ヒアルロン液",
+                size: "170ml",
+                price: 1850,
+                category: "Skin Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["Ceramides", "Humidity-Proof"],
+                ingredients: "7 Types of Hyaluronic Acid, Fermented Hyaluronic Acid, Fragrance-Free",
+                howToUse: "After cleansing, pour 3–4 drops into palms and gently press onto damp skin until absorbed. Follow with moisturizer or sunscreen.",
+                humidityNote: "Delivers deep glass-skin hydration without heavy oils—ideal for dehydrated skin in AC offices and humid evenings.",
+                pkgType: "bottle",
+                accent: "#D97706",
+                bgTint: "#FFFBEB"
+            },
+            {
+                id: 3,
+                brand: "Shiseido",
+                name: "Shiseido Fino Premium Touch Hair Mask",
+                jpName: "フィーノ プレミアムタッチ 浸透美容液ヘアマスク",
+                size: "230g",
+                price: 1650,
+                category: "Hair Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["Hair Repair", "Humidity-Proof"],
+                ingredients: "Royal Jelly EX, PCA, Lipidure EX, Squalane, 6 Beauty Essences",
+                howToUse: "After shampooing, squeeze out excess water and apply a generous scoop from mid-lengths to ends. Leave for 5–10 minutes, then rinse thoroughly. Use 1–2 times weekly.",
+                humidityNote: "Seals hair cuticles to tame monsoon frizz and repair heat/pollution damage common in Dhaka.",
+                pkgType: "jar",
+                accent: "#991B1B",
+                bgTint: "#FEF2F2"
+            },
+            {
+                id: 4,
+                brand: "Rohto Mentholatum",
+                name: "Rohto Melano CC Intensive Anti-Spot Essence",
+                jpName: "メラノCC 薬用しみ集中対策 プレミアム美容液",
+                size: "20ml",
+                price: 1950,
+                category: "Skin Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["Vitamin C"],
+                ingredients: "Pure Ascorbic Acid (Vitamin C), Vitamin E Derivative, Dipotassium Glycyrrhizate",
+                howToUse: "After toner/lotion, dispense 4–5 drops and apply directly to dark spots, acne marks, or entire face. Always pair with SPF50+ in the morning.",
+                humidityNote: "Air-tight Japanese aluminum tube prevents Vitamin C oxidation even in warm tropical climates.",
+                pkgType: "essence",
+                accent: "#CA8A04",
+                bgTint: "#FEFCE8"
+            },
+            {
+                id: 5,
+                brand: "Rohto Skin Aqua",
+                name: "Skin Aqua Super Moisture UV Gel SPF50+",
+                jpName: "スキンアクア スーパーモイスチャージェル",
+                size: "110g",
+                price: 1550,
+                category: "UV & Sun Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["SPF50+ PA++++", "Humidity-Proof"],
+                ingredients: "4 Hydrating Ingredients, Super Hyaluronic Acid, Hydrolyzed Collagen",
+                howToUse: "Apply generously to face and body before sun exposure. Pump-style bottle makes daily reapplication effortless.",
+                humidityNote: "Feels like water on the skin—sweat-resistant yet breathable for daily Dhaka commutes.",
+                pkgType: "pump",
+                accent: "#0284C7",
+                bgTint: "#F0F9FF"
+            },
+            {
+                id: 6,
+                brand: "Shiseido Senka",
+                name: "Senka Perfect Whip Facial Wash",
+                jpName: "専科 パーフェクトホイップ",
+                size: "120g",
+                price: 980,
+                category: "Skin Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["Humidity-Proof"],
+                ingredients: "White Cocoon Essence, Double Hyaluronic Acid, Micro-Dense Foam",
+                howToUse: "Squeeze a 2cm amount onto wet palms, add a splash of water, and lather into a rich marshmallow foam. Massage gently onto face and rinse.",
+                humidityNote: "Deeply lifts city dust, excess sebum, and sweat without stripping your skin barrier.",
+                pkgType: "tube",
+                accent: "#1D4ED8",
+                bgTint: "#EFF6FF"
+            },
+            {
+                id: 7,
+                brand: "Kose Cosmeport",
+                name: "Kose Softymo Speedy Cleansing Oil",
+                jpName: "ソフティモ スピーディ クレンジングオイル",
+                size: "230ml",
+                price: 1400,
+                category: "Skin Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["Humidity-Proof"],
+                ingredients: "5 Organic Botanical Oils (Shea, Olive, Jojoba, Sesame, Safflower)",
+                howToUse: "Pump 2–3 times onto dry hands, massage gently over dry face to dissolve waterproof sunscreen and makeup, then rinse with lukewarm water.",
+                humidityNote: "Emulsifies cleanly with zero greasy film—essential first step for removing waterproof UV gels.",
+                pkgType: "pump",
+                accent: "#DB2777",
+                bgTint: "#FDF2F8"
+            },
+            {
+                id: 8,
+                brand: "Shiseido Anessa",
+                name: "Anessa Perfect UV Skincare Milk",
+                jpName: "アネッサ パーフェクトUV スキンケアミルク",
+                size: "60ml",
+                price: 3650,
+                category: "UV & Sun Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["SPF50+ PA++++", "Humidity-Proof"],
+                ingredients: "Auto-Veil Technology, Kyoto Uji Green Tea Extract, Yellow Flower Extract",
+                howToUse: "Shake well before use (two-layer formula). Smooth evenly onto face and body. Its UV veil actually strengthens upon contact with heat and sweat.",
+                humidityNote: "Japan's #1 gold-standard sunscreen for extreme tropical heat, outdoor events, and beach trips.",
+                pkgType: "bottle",
+                accent: "#B45309",
+                bgTint: "#FFFBEB"
+            },
+            {
+                id: 9,
+                brand: "Shiseido Tsubaki",
+                name: "Shiseido Tsubaki Premium EX Repair Mask",
+                jpName: "ツバキ プレミアムEX リペアマスク",
+                size: "180g",
+                price: 1790,
+                category: "Hair Care",
+                availability: "Ready Stock",
+                arrivalText: "Dispatches in 24h from Dhaka",
+                concerns: ["Hair Repair"],
+                ingredients: "Camellia Oil (Tsubaki), Royal Jelly, Soy Protein, Ionic Repair Ingredients",
+                howToUse: "Apply after shampooing and rinse immediately—designed with 0-second salon penetration technology for busy mornings.",
+                humidityNote: "Leaves hair glossy and weightless without flattening volume in humid weather.",
+                pkgType: "jar",
+                accent: "#A16207",
+                bgTint: "#FEFCE8"
+            },
+            {
+                id: 10,
+                brand: "Kao Curél",
+                name: "Curél Intensive Moisture Facial Cream",
+                jpName: "キュレル 潤浸保湿 フェイスクリーム",
+                size: "40g",
+                price: 3200,
+                category: "Skin Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["Ceramides"],
+                ingredients: "Ceramide-Functioning Ingredient, Eucalyptus Extract, Fragrance-Free, Alcohol-Free",
+                howToUse: "Take a pearl-sized amount and gently smooth over face morning and night as the final moisturizing step.",
+                humidityNote: "Cloud-like whipped texture that repairs sensitized barriers without feeling heavy or pore-clogging.",
+                pkgType: "jar",
+                accent: "#0F766E",
+                bgTint: "#F0FDFA"
+            },
+            {
+                id: 11,
+                brand: "Pigeon Japan",
+                name: "Pigeon Japan Baby Medicated Foaming Wash",
+                jpName: "ピジョン ベビー全身泡ソープ",
+                size: "500ml",
+                price: 1850,
+                category: "Baby & Personal Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["Ceramides"],
+                ingredients: "Pigeon Natural Moisture (Ceramide NP), Amino Acid Cleansers, Weakly Acidic",
+                howToUse: "Pump soft foam directly onto hand or sponge, gently cleanse baby's hair and body, and rinse with warm water.",
+                humidityNote: "Formulated to prevent heat rash and dryness on delicate newborn skin in Bangladesh's climate.",
+                pkgType: "pump",
+                accent: "#EC4899",
+                bgTint: "#FDF2F8"
+            },
+            {
+                id: 12,
+                brand: "&honey Japan",
+                name: "&honey Deep Moist Shampoo 1.0",
+                jpName: "アンドハニー ディープモイスト シャンプー",
+                size: "440ml",
+                price: 2450,
+                category: "Hair Care",
+                availability: "Pre-Order",
+                arrivalText: "Batch #14 · Arrives 24–28 Dec",
+                concerns: ["Hair Repair"],
+                ingredients: "Manuka Honey, Acacia Honey, Raw Japanese Honey, Organic Argan Oil",
+                howToUse: "Wet hair thoroughly, lather 1–2 pumps into scalp and lengths, massage gently, and rinse clean.",
+                humidityNote: "Locks in 14% moisture level to keep dry, frizzy hair silky and manageable all day.",
+                pkgType: "pump",
+                accent: "#D97706",
+                bgTint: "#FFFBEB"
+            }
+        ];
+
+        // 2. APPLICATION STATE
+        let state = {
+            category: 'All',
+            availability: 'All',
+            concern: null,
+            searchQuery: '',
+            cart: [], // { id, qty }
+            wishlist: [], // [id]
+            deliveryZone: 'dhaka', // 'dhaka' | 'outside'
+            paymentMethod: 'cod', // 'cod' | 'bkash' | 'nagad' | 'ssl'
+            orders: {
+                'KB-2026-1042': {
+                    id: 'KB-2026-1042',
+                    status: 'In Transit (Tokyo → Dhaka Air Cargo)',
+                    batch: 'Batch #14',
+                    eta: '24–28 Dec 2026',
+                    itemsCount: 3,
+                    total: 4950
+                }
+            },
+            lastOrderId: null
+        };
+
+        const CATEGORIES = ['All', 'UV & Sun Care', 'Skin Care', 'Hair Care', 'Body & Bath', 'Baby & Personal Care'];
+        const AVAILABILITIES = ['All', 'Ready Stock', 'Pre-Order'];
+        const CONCERNS = ['SPF50+ PA++++', 'Ceramides', 'Vitamin C', 'Humidity-Proof', 'Hair Repair'];
+
+        // 3. MINIMALIST JAPANESE APOTHECARY SVG PACKAGING GENERATOR
+        function renderProductSVG(p) {
+            const shortBrand = p.brand.split(' ')[0];
+            if (p.pkgType === 'tube') {
+                return `
+                <svg viewBox="0 0 120 130" class="h-32 w-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <rect x="44" y="10" width="32" height="14" rx="3" fill="${p.accent}"/>
+                    <path d="M36 24 H84 L79 114 C78 119 72 122 60 122 C48 122 42 119 41 114 Z" fill="#FFFFFF" stroke="${p.accent}" stroke-opacity="0.3" stroke-width="2"/>
+                    <rect x="43" y="42" width="34" height="40" rx="4" fill="${p.bgTint}"/>
+                    <text x="60" y="60" text-anchor="middle" font-size="8.5" font-weight="700" fill="${p.accent}" font-family="sans-serif">${shortBrand}</text>
+                    <text x="60" y="72" text-anchor="middle" font-size="6" fill="#64748B" font-family="sans-serif">${p.size}</text>
+                </svg>`;
+            }
+            if (p.pkgType === 'jar') {
+                return `
+                <svg viewBox="0 0 120 130" class="h-32 w-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <rect x="24" y="32" width="72" height="16" rx="5" fill="${p.accent}"/>
+                    <rect x="28" y="48" width="64" height="64" rx="10" fill="#FFFFFF" stroke="${p.accent}" stroke-opacity="0.3" stroke-width="2"/>
+                    <rect x="36" y="62" width="48" height="36" rx="4" fill="${p.bgTint}"/>
+                    <text x="60" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="${p.accent}" font-family="serif">${shortBrand}</text>
+                    <text x="60" y="90" text-anchor="middle" font-size="6" fill="#64748B" font-family="sans-serif">${p.size}</text>
+                </svg>`;
+            }
+            if (p.pkgType === 'pump') {
+                return `
+                <svg viewBox="0 0 120 130" class="h-32 w-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <path d="M56 12 H74 V18 H63 V28 H57 V18 H56 Z" fill="${p.accent}"/>
+                    <rect x="50" y="26" width="20" height="10" rx="2" fill="${p.accent}" opacity="0.8"/>
+                    <rect x="34" y="36" width="52" height="84" rx="12" fill="#FFFFFF" stroke="${p.accent}" stroke-opacity="0.3" stroke-width="2"/>
+                    <rect x="40" y="54" width="40" height="44" rx="4" fill="${p.bgTint}"/>
+                    <text x="60" y="74" text-anchor="middle" font-size="8.5" font-weight="700" fill="${p.accent}" font-family="sans-serif">${shortBrand}</text>
+                    <text x="60" y="86" text-anchor="middle" font-size="6" fill="#64748B" font-family="sans-serif">${p.size}</text>
+                </svg>`;
+            }
+            if (p.pkgType === 'essence') {
+                return `
+                <svg viewBox="0 0 120 130" class="h-32 w-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                    <rect x="50" y="14" width="20" height="14" rx="2" fill="${p.accent}"/>
+                    <path d="M44 28 H76 L74 116 H46 Z" fill="#FFFFFF" stroke="${p.accent}" stroke-opacity="0.4" stroke-width="2"/>
+                    <rect x="48" y="46" width="24" height="46" rx="3" fill="${p.bgTint}"/>
+                    <text x="60" y="68" text-anchor="middle" font-size="8" font-weight="700" fill="${p.accent}" font-family="sans-serif">CC</text>
+                    <text x="60" y="80" text-anchor="middle" font-size="5.5" fill="#64748B" font-family="sans-serif">${p.size}</text>
+                </svg>`;
+            }
+            // Default: bottle
+            return `
+            <svg viewBox="0 0 120 130" class="h-32 w-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                <rect x="48" y="12" width="24" height="16" rx="3" fill="${p.accent}"/>
+                <rect x="35" y="28" width="50" height="92" rx="10" fill="#FFFFFF" stroke="${p.accent}" stroke-opacity="0.3" stroke-width="2"/>
+                <rect x="41" y="48" width="38" height="46" rx="4" fill="${p.bgTint}"/>
+                <text x="60" y="68" text-anchor="middle" font-size="8.5" font-weight="700" fill="${p.accent}" font-family="sans-serif">${shortBrand}</text>
+                <text x="60" y="80" text-anchor="middle" font-size="6" fill="#64748B" font-family="sans-serif">${p.size}</text>
+            </svg>`;
+        }
+
+        // 4. LIVE COUNTDOWN TIMER (Tokyo Batch #14)
+        function startCountdown() {
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 5);
+            targetDate.setHours(23, 59, 59, 0);
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate.getTime() - now;
+                if (diff <= 0) return;
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                const pad = n => String(n).padStart(2, '0');
+                const el = document.getElementById('batch-countdown');
+                if (el) el.textContent = `${pad(d)}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+            }
+            update();
+            setInterval(update, 1000);
+        }
+
+        // 5. RENDER FILTERS & CATALOG
+        function renderFilters() {
+            // Categories
+            const catEl = document.getElementById('category-filters');
+            catEl.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="setFilter('category', '${cat}')" class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${state.category === cat ? 'bg-sumi text-washi' : 'bg-sand text-sumi/70 hover:text-sumi'}">
+                    ${cat}
+                </button>
+            `).join('');
+
+            // Availability
+            const availEl = document.getElementById('availability-filters');
+            availEl.innerHTML = AVAILABILITIES.map(av => {
+                const label = av === 'Ready Stock' ? 'Ready Stock in Dhaka' : av === 'Pre-Order' ? 'Pre-Order Batch #14' : 'All';
+                return `
+                <button onclick="setFilter('availability', '${av}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${state.availability === av ? 'bg-white text-sumi shadow-xs' : 'text-sumi/60 hover:text-sumi'}">
+                    ${label}
+                </button>`;
+            }).join('');
+
+            // Concerns
+            const concEl = document.getElementById('concern-filters');
+            concEl.innerHTML = CONCERNS.map(c => `
+                <button onclick="toggleConcern('${c}')" class="px-3 py-1 rounded-full text-[11px] font-medium border transition-all ${state.concern === c ? 'bg-matcha text-white border-matcha' : 'bg-washi text-sumi/70 border-stoneborder hover:border-matcha'}">
+                    ${c}
+                </button>
+            `).join('');
+
+            // Show/hide reset button
+            const hasActive = state.category !== 'All' || state.availability !== 'All' || state.concern !== null || state.searchQuery.trim() !== '';
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !hasActive);
+        }
+
+        function renderCatalog() {
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = state.category === 'All' || p.category === state.category;
+                const matchAvail = state.availability === 'All' || p.availability === state.availability;
+                const matchConc = !state.concern || p.concerns.includes(state.concern);
+                const q = state.searchQuery.trim().toLowerCase();
+                const matchSearch = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.concerns.some(c => c.toLowerCase().includes(q));
+                return matchCat && matchAvail && matchConc && matchSearch;
+            });
+
+            document.getElementById('catalog-result-count').textContent = `Showing ${filtered.length} authentic product${filtered.length === 1 ? '' : 's'}`;
+            const grid = document.getElementById('product-grid');
+            const empty = document.getElementById('empty-catalog');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const isWish = state.wishlist.includes(p.id);
+                const badgeClass = p.availability === 'Ready Stock'
+                    ? 'bg-matcha-light text-matcha-dark'
+                    : 'bg-amber-50 text-amber-800 border border-amber-200/70';
+
+                return `
+                <div class="group bg-white rounded-3xl border border-stoneborder hover:border-matcha transition-all duration-300 flex flex-col overflow-hidden shadow-xs hover:shadow-md">
+                    <!-- Top Visual Area -->
+                    <div onclick="openQuickView(${p.id})" class="cursor-pointer relative p-5 pt-4 bg-washi/60 flex flex-col items-center justify-center min-h-[195px]">
+                        <div class="w-full flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${badgeClass}">
+                                ${p.availability === 'Ready Stock' ? 'Ready Stock · Dhaka' : 'Pre-Order · Batch #14'}
+                            </span>
+                            <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" aria-label="Save to Wishlist" class="p-1.5 rounded-full bg-white/80 hover:bg-white border border-stoneborder/60 transition-colors ${isWish ? 'text-rose-500' : 'text-sumi/40 hover:text-rose-500'}">
+                                <i data-lucide="heart" class="w-4 h-4 ${isWish ? 'fill-current' : ''}"></i>
+                            </button>
+                        </div>
+                        ${renderProductSVG(p)}
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div onclick="openQuickView(${p.id})" class="cursor-pointer space-y-1">
+                            <div class="flex items-center justify-between text-[11px] text-sumi/50 font-medium">
+                                <span>${p.brand}</span>
+                                <span>${p.size}</span>
+                            </div>
+                            <h3 class="font-semibold text-sm text-sumi leading-snug group-hover:text-matcha transition-colors line-clamp-2">
+                                ${p.name}
+                            </h3>
+                            <p class="text-[11px] text-sumi/45 truncate">${p.jpName}</p>
+                        </div>
+
+                        <div class="pt-2 border-t border-stoneborder/60 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-base font-bold text-sumi">৳${p.price.toLocaleString()}</p>
+                                <p class="text-[10px] text-sumi/50">English guide incl.</p>
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="px-4 py-2 rounded-full bg-sumi text-washi text-xs font-semibold hover:bg-matcha transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filter Handlers
+        function setFilter(key, val) {
+            state[key] = val;
+            renderFilters();
+            renderCatalog();
+        }
+        function toggleConcern(c) {
+            state.concern = state.concern === c ? null : c;
+            renderFilters();
+            renderCatalog();
+        }
+        function handleSearch(val) {
+            state.searchQuery = val;
+            document.getElementById('desktop-search').value = val;
+            document.getElementById('mobile-search').value = val;
+            renderFilters();
+            renderCatalog();
+        }
+        function resetAllFilters() {
+            state.category = 'All';
+            state.availability = 'All';
+            state.concern = null;
+            state.searchQuery = '';
+            document.getElementById('desktop-search').value = '';
+            document.getElementById('mobile-search').value = '';
+            renderFilters();
+            renderCatalog();
+        }
+        function selectCategoryFromBento(cat) {
+            state.category = cat;
+            renderFilters();
+            renderCatalog();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. QUICK-VIEW MODAL
+        function openQuickView(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            const isWish = state.wishlist.includes(p.id);
+
+            document.getElementById('quickview-content').innerHTML = `
+                <div class="md:col-span-5 bg-sand p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-stoneborder">
+                    <div class="scale-125 my-6">${renderProductSVG(p)}</div>
+                    <p class="text-xs font-medium text-sumi/60 mt-4 text-center">${p.jpName}</p>
+                    <div class="flex flex-wrap justify-center gap-1.5 mt-3">
+                        ${p.concerns.map(c => `<span class="px-2.5 py-0.5 rounded-full bg-white border border-stoneborder text-[10px] font-medium text-sumi/70">${c}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-xs font-semibold text-matcha">${p.brand} · ${p.size}</span>
+                            <span class="text-stoneborder">·</span>
+                            <span class="text-xs font-medium ${p.availability === 'Ready Stock' ? 'text-emerald-700' : 'text-amber-700'}">${p.arrivalText}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-sumi leading-tight">${p.name}</h3>
+                        <p class="text-xl font-bold text-sumi mt-2">৳${p.price.toLocaleString()}</p>
+                    </div>
+
+                    <!-- English How-to-Use Guide -->
+                    <div class="p-4 rounded-2xl bg-white border border-stoneborder space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-xs font-semibold text-matcha-dark">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>English How-to-Use Guide</span>
+                        </div>
+                        <p class="text-xs text-sumi/75 leading-relaxed">${p.howToUse}</p>
+                    </div>
+
+                    <!-- Key Ingredients & Dhaka Humidity Note -->
+                    <div class="space-y-2.5 text-xs">
+                        <div>
+                            <span class="font-semibold text-sumi">Key Ingredients: </span>
+                            <span class="text-sumi/70">${p.ingredients}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-matcha-light/60 text-matcha-dark">
+                            <span class="font-semibold">Dhaka Climate Note: </span>${p.humidityNote}
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <button onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 py-3.5 rounded-full bg-sumi text-washi text-sm font-semibold hover:bg-matcha transition-colors">
+                            Add to Bag · ৳${p.price.toLocaleString()}
+                        </button>
+                        <button onclick="toggleWishlist(${p.id}); openQuickView(${p.id});" class="p-3.5 rounded-full border border-stoneborder hover:border-rose-300 transition-colors ${isWish ? 'text-rose-500 bg-rose-50' : 'text-sumi/60 bg-white'}">
+                            <i data-lucide="heart" class="w-5 h-5 ${isWish ? 'fill-current' : ''}"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 7. CART & BANGLADESH CHECKOUT LOGIC
+        function addToCart(id) {
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id, qty: 1 });
+
+            updateCartUI();
+            const p = PRODUCTS.find(x => x.id === id);
+            showToast(`Added "${p.name.split(' ').slice(0, 3).join(' ')}" to your bag`);
+        }
+
+        function updateQty(id, delta) {
+            const item = state.cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) state.cart = state.cart.filter(x => x.id !== id);
+            updateCartUI();
+        }
+
+        function setDeliveryZone(zone) {
+            state.deliveryZone = zone;
+            updateCartUI();
+        }
+
+        function setPaymentMethod(method) {
+            state.paymentMethod = method;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('cart-header-sub').textContent = `${totalItems} item${totalItems === 1 ? '' : 's'} selected`;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutSec = document.getElementById('checkout-section');
+            const footer = document.getElementById('cart-footer');
+            const successView = document.getElementById('order-success-view');
+
+            successView.classList.add('hidden');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center text-sumi/40">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <p class="font-serif text-xl font-semibold text-sumi">Your bag is empty</p>
+                        <p class="text-xs text-sumi/55">Explore authentic Japanese UV care, skincare & haircare.</p>
+                    </div>`;
+                checkoutSec.classList.add('hidden');
+                footer.classList.add('hidden');
+                updateFreeShippingBar(0);
+                lucide.createIcons();
+                return;
+            }
+
+            checkoutSec.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            let subtotal = 0;
+            let preOrderSubtotal = 0;
+            let hasPreOrder = false;
+
+            container.innerHTML = state.cart.map(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                const lineTotal = p.price * item.qty;
+                subtotal += lineTotal;
+                if (p.availability === 'Pre-Order') {
+                    hasPreOrder = true;
+                    preOrderSubtotal += lineTotal;
+                }
+                return `
+                <div class="flex gap-3 p-3 rounded-2xl bg-white border border-stoneborder items-center">
+                    <div class="w-14 h-14 rounded-xl bg-washi flex items-center justify-center shrink-0 overflow-hidden p-1">
+                        <div class="scale-50">${renderProductSVG(p)}</div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-semibold text-sumi truncate">${p.name}</p>
+                        <p class="text-[10px] ${p.availability === 'Pre-Order' ? 'text-amber-700 font-medium' : 'text-matcha'}">
+                            ${p.availability} · ৳${p.price.toLocaleString()}
+                        </p>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <button onclick="updateQty(${p.id}, -1)" class="w-6 h-6 rounded-full bg-sand text-sumi text-xs font-bold hover:bg-stoneborder">-</button>
+                            <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${p.id}, 1)" class="w-6 h-6 rounded-full bg-sand text-sumi text-xs font-bold hover:bg-stoneborder">+</button>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-sumi">৳${lineTotal.toLocaleString()}</p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Free Delivery Calculation (৳3,000 threshold)
+            updateFreeShippingBar(subtotal);
+            const rawShipping = state.deliveryZone === 'dhaka' ? 80 : 140;
+            const shipping = subtotal >= 3000 ? 0 : rawShipping;
+            const grandTotal = subtotal + shipping;
+
+            // Zone Button Styling
+            document.getElementById('zone-dhaka').className = `p-2.5 rounded-xl border text-left transition-all ${state.deliveryZone === 'dhaka' ? 'border-matcha bg-matcha-light/50' : 'border-stoneborder bg-white'}`;
+            document.getElementById('zone-outside').className = `p-2.5 rounded-xl border text-left transition-all ${state.deliveryZone === 'outside' ? 'border-matcha bg-matcha-light/50' : 'border-stoneborder bg-white'}`;
+
+            // Payment Method Styling
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                const active = btn.dataset.pay === state.paymentMethod;
+                btn.className = `pay-btn p-2.5 rounded-xl border text-xs font-semibold text-left transition-all ${active ? 'border-matcha bg-matcha-light/60 text-matcha-dark' : 'border-stoneborder bg-white text-sumi/70'}`;
+            });
+
+            // Pre-Order 20% Advance Box
+            const advBox = document.getElementById('preorder-advance-box');
+            if (hasPreOrder) {
+                const advance = Math.ceil(preOrderSubtotal * 0.20);
+                const remaining = grandTotal - advance;
+                document.getElementById('advance-amount').textContent = `৳${advance.toLocaleString()}`;
+                document.getElementById('remaining-cod-amount').textContent = `৳${remaining.toLocaleString()}`;
+                advBox.classList.remove('hidden');
+            } else {
+                advBox.classList.add('hidden');
+            }
+
+            document.getElementById('cart-subtotal').textContent = `৳${subtotal.toLocaleString()}`;
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'FREE' : `৳${shipping}`;
+            document.getElementById('cart-total').textContent = `৳${grandTotal.toLocaleString()}`;
+            lucide.createIcons();
+        }
+
+        function updateFreeShippingBar(subtotal) {
+            const threshold = 3000;
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            document.getElementById('free-shipping-bar').style.width = `${pct}%`;
+            document.getElementById('free-shipping-pct').textContent = `${pct}%`;
+            const remaining = threshold - subtotal;
+            document.getElementById('free-shipping-text').textContent = remaining <= 0
+                ? 'Unlocked Free Nationwide Delivery!'
+                : `Add ৳${remaining.toLocaleString()} more for Free Delivery`;
+        }
+
+        function placeOrder() {
+            const name = document.getElementById('checkout-name').value.trim();
+            const phone = document.getElementById('checkout-phone').value.trim();
+            const address = document.getElementById('checkout-address').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast('Please fill in your Name, Mobile Number, and Address.');
+                return;
+            }
+
+            const orderId = `KB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            const subtotal = state.cart.reduce((sum, i) => sum + (PRODUCTS.find(p => p.id === i.id).price * i.qty), 0);
+            const shipping = subtotal >= 3000 ? 0 : (state.deliveryZone === 'dhaka' ? 80 : 140);
+            const hasPreOrder = state.cart.some(i => PRODUCTS.find(p => p.id === i.id).availability === 'Pre-Order');
+
+            state.orders[orderId] = {
+                id: orderId,
+                status: hasPreOrder ? 'Confirmed · Queued for Tokyo Batch #14' : 'Confirmed · Packing at Dhaka Hub',
+                batch: hasPreOrder ? 'Batch #14' : 'Dhaka Ready Stock',
+                eta: hasPreOrder ? '24–28 Dec 2026' : (state.deliveryZone === 'dhaka' ? '24–48 Hours' : '2–4 Days'),
+                itemsCount: state.cart.reduce((s, i) => s + i.qty, 0),
+                total: subtotal + shipping
+            };
+            state.lastOrderId = orderId;
+
+            // Clear cart and show confirmation
+            state.cart = [];
+            updateCartUI();
+            document.getElementById('cart-items-container').innerHTML = '';
+            document.getElementById('confirmed-order-id').textContent = orderId;
+            document.getElementById('confirmed-order-msg').textContent = `Thank you, ${name}! Confirmation & English usage cards sent to ${phone}.`;
+            document.getElementById('order-success-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+            updateCartUI();
+        }
+        function closeCartDrawer() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        // 8. WISHLIST LOGIC
+        function toggleWishlist(id) {
+            if (state.wishlist.includes(id)) {
+                state.wishlist = state.wishlist.filter(x => x !== id);
+                showToast('Removed from wishlist');
+            } else {
+                state.wishlist.push(id);
+                showToast('Saved to wishlist');
+            }
+            const badge = document.getElementById('wishlist-count');
+            badge.textContent = state.wishlist.length;
+            badge.classList.toggle('opacity-0', state.wishlist.length === 0);
+            renderCatalog();
+        }
+
+        function openWishlistModal() {
+            const container = document.getElementById('wishlist-items');
+            if (state.wishlist.length === 0) {
+                container.innerHTML = `<p class="text-center text-sm text-sumi/60 py-8">No saved items yet. Tap the heart icon on any product.</p>`;
+            } else {
+                container.innerHTML = state.wishlist.map(id => {
+                    const p = PRODUCTS.find(x => x.id === id);
+                    return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-white border border-stoneborder">
+                        <div>
+                            <p class="text-xs font-semibold text-sumi">${p.name}</p>
+                            <p class="text-xs text-matcha font-bold">৳${p.price.toLocaleString()}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="addToCart(${p.id}); closeWishlistModal();" class="px-3 py-1.5 rounded-full bg-sumi text-washi text-xs font-semibold">Add</button>
+                            <button onclick="toggleWishlist(${p.id}); openWishlistModal();" class="p-1.5 text-sumi/40 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            const modal = document.getElementById('wishlist-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeWishlistModal() {
+            const modal = document.getElementById('wishlist-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 9. BATCH CODE VERIFIER
+        const SAMPLE_BATCHES = {
+            'JP26A84': { retailer: 'Matsumoto Kiyoshi, Shibuya Tokyo', product: 'Bioré UV Aqua Rich (70g)', mfg: 'October 2026', shelf: '36 Months (Exp. Oct 2029)' },
+            'TK26B19': { retailer: 'Sundrug, Shinjuku Tokyo', product: 'Shiseido Fino Hair Mask (230g)', mfg: 'September 2026', shelf: '36 Months (Exp. Sep 2029)' }
+        };
+
+        function trySampleBatch() {
+            document.getElementById('batch-input').value = 'JP26A84';
+            verifyBatchCode();
+        }
+
+        function verifyBatchCode() {
+            const code = document.getElementById('batch-input').value.trim().toUpperCase();
+            if (!code) {
+                showToast('Please enter a batch code first.');
+                return;
+            }
+            const record = SAMPLE_BATCHES[code] || (code.startsWith('JP') || code.length >= 6 ? {
+                retailer: 'Authorized Tokyo Pharmacy Partner',
+                product: 'KIREI BOX Verified Japanese Import',
+                mfg: 'October 2026',
+                shelf: '36 Months Unopened'
+            } : null);
+
+            if (!record) {
+                showToast('Batch code not found. Try sample code JP26A84.');
+                return;
+            }
+
+            document.getElementById('batch-default').classList.add('hidden');
+            document.getElementById('batch-verified').classList.remove('hidden');
+            document.getElementById('res-code').textContent = code;
+            document.getElementById('res-retailer').textContent = record.retailer;
+            document.getElementById('res-product').textContent = record.product;
+            document.getElementById('res-mfg').textContent = record.mfg;
+            document.getElementById('res-shelf').textContent = record.shelf;
+            lucide.createIcons();
+        }
+
+        // 10. CONCIERGE FORM
+        function submitConcierge(e) {
+            e.preventDefault();
+            const name = document.getElementById('concierge-name').value.trim();
+            const wa = document.getElementById('concierge-whatsapp').value.trim();
+            e.target.reset();
+            showToast(`Request received for "${name}"! BDT quote will be sent to ${wa} within 24 hours.`);
+        }
+
+        // 11. TRACK ORDER MODAL
+        function openTrackModal() {
+            const modal = document.getElementById('track-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (state.lastOrderId) {
+                document.getElementById('track-input').value = state.lastOrderId;
+                lookupOrder();
+            }
+        }
+        function closeTrackModal() {
+            const modal = document.getElementById('track-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function trackGeneratedOrder() {
+            closeCartDrawer();
+            openTrackModal();
+        }
+        function lookupOrder() {
+            const id = document.getElementById('track-input').value.trim().toUpperCase();
+            const order = state.orders[id];
+            const res = document.getElementById('track-result');
+            res.classList.remove('hidden');
+
+            if (!order) {
+                res.innerHTML = `<p class="text-rose-600 font-medium">Order ID "${id || '...'}" not found. Try sample ID: <span class="font-mono font-bold">KB-2026-1042</span></p>`;
+                return;
+            }
+            res.innerHTML = `
+                <div class="flex justify-between items-center pb-2 border-b border-stoneborder">
+                    <span class="font-mono font-bold text-sumi">${order.id}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-matcha-light text-matcha-dark font-semibold text-[10px]">${order.batch}</span>
+                </div>
+                <p class="font-semibold text-sumi">${order.status}</p>
+                <div class="flex justify-between text-sumi/60 pt-1">
+                    <span>Items: ${order.itemsCount} · Total: ৳${order.total.toLocaleString()}</span>
+                    <span>ETA: ${order.eta}</span>
+                </div>
+            `;
+        }
+
+        // 12. UTILITIES
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-sumi text-washi text-xs font-medium px-4 py-3 rounded-2xl shadow-lg border border-white/10 flex items-center gap-2 max-w-xs transition-all duration-300';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // INITIALIZE APP
+        window.onload = function () {
+            startCountdown();
+            renderFilters();
+            renderCatalog();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
